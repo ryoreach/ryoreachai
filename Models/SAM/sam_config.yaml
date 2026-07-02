@@ -1,0 +1,40 @@
+# SAM (Segment Anything Model) Configuration for Ryoreach AI
+model:
+  name: sam
+  version: 2.0
+  type: segmentation
+
+  variants:
+    - name: sam_hq_vit_h
+      size: huge
+      parameters: 637M
+      accuracy: best
+      speed: slow
+
+    - name: sam_hq_vit_l
+      size: large
+      parameters: 308M
+      accuracy: better
+      speed: moderate
+
+    - name: sam_hq_vit_b
+      size: base
+      parameters: 91M
+      accuracy: good
+      speed: fast
+
+  default_variant: sam_hq_vit_b
+
+  input_size: [1024, 1024]
+  points_per_side: 32
+  pred_iou_thresh: 0.88
+  stability_score_thresh: 0.95
+  stability_score_offset: 1.0
+
+  download:
+    url: "https://huggingface.co/lkeab/hq-sam/resolve/main/sam_hq_vit_b.pth"
+    checksum: "sha256"
+
+  export_formats:
+    - onnx
+    - tensorrt

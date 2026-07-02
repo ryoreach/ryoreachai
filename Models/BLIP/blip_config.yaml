@@ -1,0 +1,39 @@
+# BLIP (Bootstrapping Language-Image Pre-training) Configuration
+model:
+  name: blip
+  version: 2.0
+  type: image_captioning
+
+  variants:
+    - name: blip2-opt-2.7b
+      size: large
+      parameters: 2.7B
+      accuracy: best
+      speed: slow
+
+    - name: blip2-flan-t5-xl
+      size: xl
+      parameters: 3.7B
+      accuracy: best
+      speed: slowest
+
+    - name: blip-base
+      size: base
+      parameters: 361M
+      accuracy: good
+      speed: fast
+
+  default_variant: blip-base
+
+  tasks:
+    - captioning
+    - vqa
+    - retrieval
+
+  max_length: 100
+  num_beams: 5
+  min_length: 10
+
+  download:
+    url: "https://huggingface.co/Salesforce/blip-base"
+    checksum: "sha256"

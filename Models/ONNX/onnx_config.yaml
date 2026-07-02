@@ -1,0 +1,61 @@
+# ONNX Runtime Configuration for Ryoreach AI
+runtime:
+  name: onnxruntime
+  version: 1.16.0
+
+  providers:
+    - name: CUDAExecutionProvider
+      priority: 0
+      device: gpu
+      require: cuda
+
+    - name: TensorrtExecutionProvider
+      priority: 1
+      device: gpu
+      require: tensorrt
+
+    - name: CoreMLExecutionProvider
+      priority: 2
+      device: gpu
+      platform: darwin
+
+    - name: CPUExecutionProvider
+      priority: 3
+      device: cpu
+
+  settings:
+    intra_op_num_threads: 4
+    inter_op_num_threads: 2
+    execution_mode: sequential
+    graph_optimization_level: all
+    enable_cpu_mem_arena: true
+    enable_mem_pattern: true
+
+  models:
+    scene_detection:
+      source: clip
+      export_format: onnx
+      input_size: [1, 3, 224, 224]
+      output_size: [1, 512]
+
+    object_detection:
+      source: yolov8
+      export_format: onnx
+      input_size: [1, 3, 640, 640]
+      output_size: [1, 84, 8400]
+
+    segmentation:
+      source: sam
+      export_format: onnx
+      input_size: [1, 3, 1024, 1024]
+
+    super_resolution:
+      source: realesrgan
+      export_format: onnx
+      input_size: [1, 3, 256, 256]
+
+  optimization:
+    quantize: false
+    dynamic_quantize: true
+    fp16: true
+    int8: false

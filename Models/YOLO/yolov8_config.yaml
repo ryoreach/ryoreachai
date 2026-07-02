@@ -1,0 +1,50 @@
+# YOLOv8 Model Configuration for Ryoreach AI
+model:
+  name: yolov8
+  version: 8.1.0
+  type: object_detection
+
+  variants:
+    - name: yolov8n
+      size: nano
+      parameters: 3.2M
+      speed: fastest
+      accuracy: lowest
+
+    - name: yolov8s
+      size: small
+      parameters: 11.2M
+      speed: fast
+      accuracy: moderate
+
+    - name: yolov8m
+      size: medium
+      parameters: 25.9M
+      speed: moderate
+      accuracy: good
+
+    - name: yolov8l
+      size: large
+      parameters: 43.7M
+      speed: slow
+      accuracy: better
+
+    - name: yolov8x
+      size: extra large
+      parameters: 68.2M
+      speed: slowest
+      accuracy: best
+
+  default_variant: yolov8s
+
+  classes: 80
+  input_size: [640, 640]
+
+  export_formats:
+    - onnx
+    - tensorrt
+    - coreml
+
+  download:
+    url: "https://github.com/ultralytics/assets/releases/download/v0.0.0/yolov8s.pt"
+    checksum: "sha256"

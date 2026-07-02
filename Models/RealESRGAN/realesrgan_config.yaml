@@ -1,0 +1,36 @@
+# Real-ESRGAN Configuration for AI Super Resolution
+model:
+  name: realesrgan
+  version: 4.0
+  type: super_resolution
+
+  variants:
+    - name: RealESRGAN_x4plus
+      scale: 4x
+      parameters: 16.7M
+      quality: high
+
+    - name: RealESRGAN_x4plus_anime
+      scale: 4x
+      parameters: 16.7M
+      quality: high
+      domain: anime
+
+    - name: RealESRGAN_x2plus
+      scale: 2x
+      parameters: 14.4M
+      quality: high
+
+  default_variant: RealESRGAN_x4plus
+
+  input_size: [256, 256]
+  tile_size: 256
+  tile_pad: 10
+  pre_pad: 10
+
+  download:
+    url: "https://github.com/xinntao/Real-ESRGAN/releases/download/v0.1.1/RealESRGAN_x4plus.pth"
+
+  export_formats:
+    - onnx
+    - ncnn

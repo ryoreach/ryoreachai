@@ -1,0 +1,29 @@
+# GFPGAN Configuration for Face Restoration
+model:
+  name: gfpgan
+  version: 1.3
+  type: face_restoration
+
+  variants:
+    - name: GFPGANv1.3
+      size: 1.3
+      parameters: 132.6M
+      quality: high
+
+    - name: GFPGANv1.4
+      size: 1.4
+      parameters: 132.6M
+      quality: higher
+
+  default_variant: GFPGANv1.3
+
+  input_size: [512, 512]
+  upscale: 1
+  weight: 0.5
+
+  download:
+    url: "https://github.com/TencentARC/GFPGAN/releases/download/v1.3.0/GFPGANv1.3.pth"
+    checksum: "sha256"
+
+  export_formats:
+    - onnx

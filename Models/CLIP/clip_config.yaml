@@ -1,0 +1,46 @@
+# CLIP (Contrastive Language-Image Pre-training) Configuration
+model:
+  name: clip
+  version: 2.0
+  type: vision_language
+
+  variants:
+    - name: ViT-B/32
+      architecture: vit
+      parameters: 151M
+      speed: fast
+      accuracy: moderate
+
+    - name: ViT-B/16
+      architecture: vit
+      parameters: 151M
+      speed: moderate
+      accuracy: good
+
+    - name: ViT-L/14
+      architecture: vit
+      parameters: 428M
+      speed: slow
+      accuracy: best
+
+    - name: ViT-L/14@336px
+      architecture: vit
+      parameters: 428M
+      speed: slowest
+      accuracy: best
+      input_size: [336, 336]
+
+  default_variant: ViT-B/32
+
+  input_size: [224, 224]
+  embedding_dim: 512
+
+  tasks:
+    - scene_detection
+    - zero_shot_classification
+    - image_search
+    - similarity_matching
+
+  download:
+    url: "https://openaipublic.azureedge.net/clip/models/40d365715913c9da98579312b702a82c18be219cc2a73407c4526f58eba950af/ViT-B-32.pt"
+    checksum: "sha256"
